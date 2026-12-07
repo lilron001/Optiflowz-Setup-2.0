@@ -284,6 +284,11 @@ def main():
     """Main application entry point"""
     
     try:
+        from customtkinter.windows.widgets.scaling.scaling_tracker import ScalingTracker
+        from utils.customtkinter_compat import install_scaling_opacity_recovery
+
+        install_scaling_opacity_recovery(ScalingTracker)
+
         # Initialize root window
         root = tk.Tk()
         root.withdraw()

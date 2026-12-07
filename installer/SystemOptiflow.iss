@@ -1,5 +1,5 @@
 #define AppName "OptiFlow 2.0"
-#define AppVersion "2.0.0"
+#define AppVersion "2.0.1"
 
 [Setup]
 AppId={{F8E1B62C-4D14-42CB-8F8F-0204C462C942}

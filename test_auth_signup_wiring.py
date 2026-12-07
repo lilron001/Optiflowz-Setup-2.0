@@ -8,9 +8,39 @@ sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 from app import AppManager
 from controllers.auth_controller import AuthController
 from models.database import DatabaseAuthenticationError, TrafficDB
+from utils.customtkinter_compat import install_scaling_opacity_recovery
 
 
 class SignupWiringTests(unittest.TestCase):
+    def test_scaling_callback_failure_restores_window_opacity(self):
+        class FakeWindow:
+            def __init__(self):
+                self.alpha_values = []
+
+            def winfo_exists(self):
+                return True
+
+            def attributes(self, name, value):
+                self.alpha_values.append((name, value))
+
+        class FakeScalingTracker:
+            window_widgets_dict = {}
+
+            @classmethod
+            def check_dpi_scaling(cls):
+                raise RuntimeError("DPI scaling callback failed")
+
+        window = FakeWindow()
+        FakeScalingTracker.window_widgets_dict = {window: []}
+        with patch("utils.customtkinter_compat.sys.platform", "win32"):
+            install_scaling_opacity_recovery(FakeScalingTracker)
+            install_scaling_opacity_recovery(FakeScalingTracker)
+
+        with self.assertRaisesRegex(RuntimeError, "DPI scaling callback failed"):
+            FakeScalingTracker.check_dpi_scaling()
+
+        self.assertEqual(window.alpha_values, [("-alpha", 1)])
+
     def test_signup_passes_all_fields_to_auth_and_verification(self):
         manager = AppManager.__new__(AppManager)
         manager.auth = Mock()
