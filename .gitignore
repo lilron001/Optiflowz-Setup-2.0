@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Environment Variables (CRITICAL: Do not remove this)
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+violation_logs_local.json
+screenshots/
+SystemOptiflow_Release.zip
+attachments/
+views/attachments/
+image_mapping.json
+accident_image_mapping.json
+accident_logs_local.json
+*.MOV
+models/dqn/dqn_ep*.pth
+models/dqn/dqn_episode_*.pth
+models/dqn/training_history.json
