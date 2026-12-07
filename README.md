@@ -11,8 +11,7 @@ and run it on a 64-bit Windows PC. The installer includes the Python runtime,
 application dependencies, and the YOLO/DQN runtime model files. Python does
 not need to be installed separately.
 
-Release v2.0.1 also fixes windows being left translucent after a Windows DPI
-scaling callback fails.
+Release v2.0.2 preserves DPI scaling without changing window opacity.
 
 The setup offers a checked-by-default Desktop shortcut option and also creates
 a Start menu shortcut. On first launch, choose where this PC should store

@@ -285,9 +285,11 @@ def main():
     
     try:
         from customtkinter.windows.widgets.scaling.scaling_tracker import ScalingTracker
-        from utils.customtkinter_compat import install_scaling_opacity_recovery
+        from utils.customtkinter_compat import (
+            install_dpi_scaling_without_opacity_fade,
+        )
 
-        install_scaling_opacity_recovery(ScalingTracker)
+        install_dpi_scaling_without_opacity_fade(ScalingTracker)
 
         # Initialize root window
         root = tk.Tk()
